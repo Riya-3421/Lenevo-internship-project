@@ -1,0 +1,696 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #f3f5f3;
+  --surface: #ffffff;
+  --surface-alt: #eaf1ec;
+  --ink: #16231c;
+  --ink-soft: #4c5c53;
+  --primary: #1f4d3d;
+  --primary-soft: #dceee3;
+  --accent: #e4784b;
+  --danger: #b3452f;
+  --danger-bg: #fdf1ec;
+  --line: #dce3dd;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ---------- App shell ---------- */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--surface-alt);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  gap: 16px;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--primary);
+}
+
+.new-chat-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.new-chat-btn:hover {
+  background: #17392c;
+}
+
+.session-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.session-list-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 4px 0 2px;
+}
+
+.session-empty {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.session-item {
+  text-align: left;
+  padding: 9px 10px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  color: var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-item:hover {
+  background: rgba(31, 77, 61, 0.08);
+}
+
+.session-item.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.patient-chip-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.patient-chip-title {
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+}
+
+.patient-chip-value {
+  font-size: 13.5px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sidebar-disclaimer {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.sidebar-scrim {
+  display: none;
+}
+
+/* ---------- Chat panel ---------- */
+.chat-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.chat-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hamburger-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--primary);
+}
+
+.topbar-title h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.disclaimer {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.message-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.message-row.user {
+  justify-content: flex-end;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.bot-avatar {
+  background: var(--primary);
+  color: white;
+}
+
+.user-avatar {
+  background: var(--surface-alt);
+  color: var(--primary);
+}
+
+.message-bubble {
+  max-width: 72%;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.message-bubble.user {
+  background: var(--primary);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.message-bubble.bot {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-bottom-left-radius: 4px;
+}
+
+.message-bubble.blocked {
+  border: 1px solid var(--danger);
+  background: var(--danger-bg);
+}
+
+.blocked-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--danger);
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+}
+
+.message-bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.speak-again-btn {
+  margin-top: 8px;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 10px 16px;
+}
+
+.typing-indicator .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  animation: blink 1.2s infinite ease-in-out;
+}
+
+.typing-indicator .dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-indicator .dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+/* ---------- Composer ---------- */
+.composer {
+  border-top: 1px solid var(--line);
+  padding: 14px 24px 18px;
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.interim-transcript {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 14.5px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.input-row input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.mic-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.mic-btn.listening {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  animation: pulse-mic 1s infinite;
+}
+
+@keyframes pulse-mic {
+  0% { box-shadow: 0 0 0 0 rgba(228, 120, 75, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(228, 120, 75, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(228, 120, 75, 0); }
+}
+
+.send-btn {
+  padding: 11px 20px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  border-radius: 22px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.voice-mode-btn {
+  display: block;
+  margin: 12px auto 0;
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.voice-mode-btn:hover {
+  background: var(--primary-soft);
+}
+
+/* ---------- Patient panel modal ---------- */
+.modal-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 35, 28, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+}
+
+.modal-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  width: 340px;
+  max-width: 90vw;
+}
+
+.modal-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--primary);
+}
+
+.modal-subtext {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+
+.modal-field input {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.modal-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  margin-bottom: 20px;
+}
+
+.modal-close-btn {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ---------- Voice conversation overlay (signature element) ---------- */
+.voice-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #16231c 0%, #1f4d3d 100%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voice-close-btn {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.voice-overlay-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.breathing-ring {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-core {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #dceee3, var(--accent) 75%);
+  transition: transform 0.4s ease;
+}
+
+.ring-wave {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(220, 238, 227, 0.5);
+  opacity: 0;
+}
+
+.breathing-ring.idle .ring-core {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.breathing-ring.listening .ring-core {
+  background: radial-gradient(circle at 35% 30%, #ffffff, var(--accent) 70%);
+  animation: breathe-fast 1.4s ease-in-out infinite;
+}
+
+.breathing-ring.listening .ring-wave {
+  border-color: rgba(228, 120, 75, 0.55);
+  animation: ripple 1.6s ease-out infinite;
+}
+
+.breathing-ring.speaking .ring-core {
+  background: radial-gradient(circle at 35% 30%, #eaf9f0, #4fa385 70%);
+  animation: breathe 2.2s ease-in-out infinite;
+}
+
+.breathing-ring.speaking .ring-wave {
+  border-color: rgba(79, 163, 133, 0.5);
+  animation: ripple 2.2s ease-out infinite;
+}
+
+.breathing-ring.thinking .ring-core {
+  animation: dim-pulse 1s ease-in-out infinite;
+}
+
+.ring-wave-2 {
+  animation-delay: 0.8s;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@keyframes breathe-fast {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+
+@keyframes dim-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes ripple {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.voice-status-label {
+  color: white;
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin: 0;
+}
+
+.voice-caption {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14.5px;
+  max-width: 420px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.voice-caption.live {
+  font-style: italic;
+}
+
+.voice-interrupt-btn {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: white;
+  padding: 9px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .breathing-ring .ring-core,
+  .breathing-ring .ring-wave,
+  .mic-btn.listening,
+  .typing-indicator .dot {
+    animation: none !important;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .hamburger-btn {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 25;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 24;
+  }
+
+  .message-bubble {
+    max-width: 85%;
+  }
+}
