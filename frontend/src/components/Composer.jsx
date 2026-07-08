@@ -22,8 +22,8 @@ export default function Composer({
             type="button"
             className={`mic-btn ${isListening ? "listening" : ""}`}
             onClick={onMicClick}
-            aria-label="Bol kar likhein"
-            title="Bol kar likhein"
+            aria-label="Voice-Typing"
+            title="Voice-Typing"
           >
             {isListening ? "●" : "🎙"}
           </button>
@@ -34,17 +34,17 @@ export default function Composer({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={onKeyDown}
-          placeholder="Apne symptoms likhein..."
+          placeholder="Write your Symptoms..."
         />
 
         <button className="send-btn" onClick={onSend} disabled={loading || !input.trim()}>
-          Bhejein
+          Send
         </button>
       </div>
 
       {speakSupported && (
         <button className="voice-mode-btn" onClick={onOpenVoiceMode}>
-          🎧 Voice conversation shuru karein
+          🎧 Start voice conversation
         </button>
       )}
     </div>

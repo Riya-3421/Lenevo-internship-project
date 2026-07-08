@@ -13,12 +13,12 @@ export default function PatientPanel({
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <h3>Patient Details</h3>
         <p className="modal-subtext">
-          Ye jaankari safe guidance dene ke liye zaroori hai — jaise umar aur
-          pregnancy ke hisaab se dawa safe hai ya nahi.
+          This information is essential for providing safe medical guidance, including whether 
+          a medication is safe depending on age and pregnancy status
         </p>
 
         <label className="modal-field">
-          Umar (saal)
+          Age (Year)
           <input
             type="number"
             min="0"
@@ -34,7 +34,7 @@ export default function PatientPanel({
             checked={isPregnant}
             onChange={(e) => setIsPregnant(e.target.checked)}
           />
-          Main pregnant hoon
+          I am Pregnant
         </label>
 
         <button className="modal-close-btn" onClick={onClose}>
